@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lenny.host account generator</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      max-width: 600px;
+      background: #1e1e1e;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+    h1 {
+      color: #ffffff;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    ol {
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .btn {
+      display: inline-block;
+      background: #6200ea;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s ease;
+    }
+    .btn:hover {
+      background: #3700b3;
+    }
+    pre {
+      background: #2a2a2a;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Lenny.host account generator</h1>
+    <ol>
+      <li>Open Developer Tools:
+        <ul>
+          <li><b>Windows/Linux:</b> Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd></li>
+          <li><b>Mac:</b> Press <kbd>Command</kbd> + <kbd>Option</kbd> + <kbd>I</kbd></li>
+        </ul>
+      </li>
+      <li>Go to the <b>Console</b> tab.</li>
+      <li>Paste the script below and press <kbd>Enter</kbd>.</li>
+    </ol>
+
+    <pre><code id="scriptCode">
+function generate() {
+    let user = Math.floor(Math.random()*99999999999999999999)*100
+    let pass = Math.floor(Math.random()*99999999999999999999)*100
+fetch("https://lenny.host/api/auth/register", {
+      "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9",
+    "cache-control": "no-cache",
+    "content-type": "application/json",
+    "pragma": "no-cache",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Not;A=Brand\";v=\"99\", \"Google Chrome\";v=\"139\", \"Chromium\";v=\"139\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin"
+  },
+  "referrer": "https://lenny.host/invite/AzCzl8",
+  "body": `{"username":"${user}","password":"${pass}","code":"AzCzl8"}`,
+  "method": "POST",
+  "mode": "cors",
+  "credentials": "omit"
+}).then(res=>{
+    if(res.status == 200) {
+        generate()
+        console.log(`${user}:${pass}`)
+    } else {
+        res.text().then(console.log)
+        generate()
+    }
+});
+}
+generate()
+    </code></pre>
+
+    <button class="btn" onclick="copyAndOpen()">Copy Script &amp; Open</button>
+  </div>
+
+  <script>
+    function copyAndOpen() {
+      const script = document.getElementById("scriptCode").innerText;
+      navigator.clipboard.writeText(script).then(() => {
+        window.open("https://lenny.host/register", "popup", "width=800,height=600");
+      });
+    }
+  </script>
+</body>
+</html>
